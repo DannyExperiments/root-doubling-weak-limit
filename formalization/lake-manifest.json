@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "root_doubling_weak_limit",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

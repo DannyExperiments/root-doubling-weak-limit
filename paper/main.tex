@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\raggedbottom
+\emergencystretch=2em
+\title{The weak limit of the size of a root-doubling recursive tree}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}
+The number of non-root vertices, divided by the number of steps, converges in distribution. Its limit is the reciprocal of an exponentially weighted stationary renewal occupation on a logarithmic size axis.
+\end{abstract}
+\maketitle
+See \cite{source} for the original problem.
+
+The model doubles only when the root is selected. The cited paper's moment and tightness results do not specify the limit law.
+
+\section*{The theorem and its proof}
+
+\subsection*{Source and statement}
+
+Jakob E. Bj\"{o}rnberg and C\'{e}cile Mailler, \href{https://doi.org/10.1016/j.spa.2025.104790}{journal article, SPA 192 (2026), 104790}; \href{https://arxiv.org/pdf/2501.18466v3\#page=2}{June 17 author correction v3, Remark 1.2, printed/PDF p. 2}. The authors describe the gap as ``establishing weak convergence of the sequence''. The publisher's article metadata and abstract and the later corrected author's full text were consulted; the publisher's separate full-text PDF was not needed to fix the scope of the latest version. In this model one starts from the root alone; at each step a uniform vertex is selected. Off the root it gains one leaf; at the root the tree is replaced by a new root and two copies of the old tree. Write B\_n=|T\_n|-1.
+
+\textbf{Answer.} B\_n/n converges in law to 1/V, where
+\begin{quote}\small\begin{verbatim}
+V = int_0^infty e^(-u) I_stat(-u) du.
+\end{verbatim}\end{quote}
+Here I\_stat is the stationary alternating renewal process whose on durations are independent Exp(1) variables and whose off durations are all log 2. In particular 0<V<1 almost surely. This is a probability law characterization, not a deduction from moment determinacy.
+
+\subsection*{1. View the process at a level instead of at a time}
+
+Let t\_j be the time immediately after the j-th doubling, and C\_j=B\_(t\_j); t\_1=1 and C\_1=2. If C\_j=c, the waiting time \ensuremath{\Delta}\_j=t\_(j+1)-t\_j has integer survival P(\ensuremath{\Delta}\_j>h | past)=c/(c+h) for h\ensuremath{\ge}0: the consecutive non-root probabilities are (c+i)/(c+i+1), i=0,\ldots{},h-1. Thus take independent E\_j\textasciitilde{}Exp(1), with
+\begin{quote}\small\begin{verbatim}
+Delta_j = ceil(C_j (e^(E_j)-1)),
+C_(j+1) = 2(C_j + Delta_j).
+\end{verbatim}\end{quote}
+The second formula follows from B\ensuremath{\to}2B+2 at a doubling. Write A\_j=C\_j+\ensuremath{\Delta}\_j, so C\_(j+1)=2A\_j. All doubling times are finite a.s. and C\_j\ensuremath{\ge}2\textasciicircum{}j.
+
+For real y>C\_J define an interpolated first-passage time by starting at level C\_J at time t\_J, increasing at speed one until A\_J and then jumping to 2A\_J at that same time, and repeating. Its value at a level y is
+\begin{quote}\small\begin{verbatim}
+T(y) = t_J + Sum_(j>=J) length([C_j,A_j]  intersect  [0,y]).
+\end{verbatim}\end{quote}
+Endpoints of intervals do not affect length. The interpolated trajectory agrees with the discrete one at every integer time, taking its post-jump value at jump times. For integer y>C\_J the interpolated first-passage time is an integer, because all endpoints and durations are integers. Therefore it agrees with the discrete first-passage time inf\{n:B\_n\ensuremath{\ge}y\} at these integers; denote that time by T(y) also for integers below C\_J.
+
+\subsection*{2. Remove rounding with a uniform deterministic error}
+
+Fix J and use the same future E\_j to construct a continuous-level comparison
+\begin{quote}\small\begin{verbatim}
+C_J=C_J,   A_j=C_j e^(E_j),   C_(j+1)=2A_j.
+\end{verbatim}\end{quote}
+The future E\_j are independent of the history through doubling J. Since A\_j=C\_j e\textasciicircum{}(E\_j)+r\_j, 0\ensuremath{\le}r\_j<1, the ratio C\_(j+1)/\^{C}\_(j+1) is C\_j/\^{C}\_j times 1+r\_j/(C\_j e\textasciicircum{}(E\_j)). All ratios C\_j/\^{C}\_j and A\_j/\^{A}\_j are in [1,1+\ensuremath{\epsilon}\_J] with \ensuremath{\epsilon}\_J=e\textasciicircum{}(2/C\_J)-1: sum the logarithmic errors using C\_j\ensuremath{\ge}2\textasciicircum{}(j-J)C\_J. Each sequence (\^{C}\_j) and (\^{A}\_j) grows at least geometrically by factor two. For either endpoint family, its contribution to the sum of differences of endpoints clipped at y is at most \ensuremath{\epsilon}\_J times the sum of the comparison endpoints \ensuremath{\le}y, hence \ensuremath{\le}2\ensuremath{\epsilon}\_J y. Endpoints >y contribute zero. Thus for y>C\_J,
+\begin{quote}\small\begin{verbatim}
+|T(y)/y - t_J/y - (1/y)Sum_(j>=J) length([C_j,A_j] intersect [0,y])|
+<= 4epsilon_J <= 4(e^(2^(1-J))-1).
+\end{verbatim}\end{quote}
+
+\subsection*{3. The comparison occupation has a stationary limit}
+
+With origin log C\_J and s=log(y/C\_J), the indicator I(z) of the comparison on intervals in log level is an alternating renewal process starting on at z=0. Its cycles are E\_j on and L=log 2 off, with iid nonarithmetic lengths E\_j+L of finite mean \ensuremath{\mu}=1+L. Set I(z)=0 for z<0. The comparison sum divided by y equals \ensuremath{\int}\ensuremath{{}_0}\textasciicircum{}\ensuremath{\infty} e\textasciicircum{}(-u) I(s-u) du.
+
+For completeness, apply the key renewal theorem on a bounded past window R. At t=s-R\ensuremath{\ge}0, partition by the last cycle start at or before t. If this start is at t-a, the fresh future from that start is just an ordinary process I'. For bounded continuous test f of the truncated occupation, define
+\begin{quote}\small\begin{verbatim}
+g(a) = E[1{E+L>a} f(int_0^R e^(-u) I'(a+R-u)du)], a>=0,
+\end{verbatim}\end{quote}
+where E is the first on length of I' and the rest of the marks are independent. The expectation of f for the process at s is (U*g)(t) with U the renewal measure including the start at 0. The integral is continuous in a for each path (translation against an L\ensuremath{{}^1} compactly supported kernel); E+L has a continuous law, so g is continuous and has an exponential envelope. Hence g is directly Riemann integrable. The nonarithmetic key renewal theorem gives the limit \ensuremath{\mu}\ensuremath{{}^-}\ensuremath{{}^1}\ensuremath{\int}\ensuremath{{}_0}\textasciicircum{}\ensuremath{\infty}g(a)da. This is the expectation from the stationary alternating renewal law: choose the cycle containing the left endpoint with length bias, locate the endpoint uniformly in that cycle, and give all later and earlier full cycles their ordinary iid laws. This equilibrium construction is stationary: for any bounded test of a shifted two-sided path, its equilibrium expectation integrates the test over one whole cycle and divides by \ensuremath{\mu}. Shifting the integral by h\ensuremath{\ge}0 adds an integral of length h at the next cycle start and removes one at the present cycle start; their expectations agree by iid cycle-index shift. In particular the cycle-age identity is \ensuremath{\mu}\ensuremath{{}^-}\ensuremath{{}^1} E[\ensuremath{\int}\ensuremath{{}_0}\textasciicircum{}(E+L) (\ensuremath{\cdot}) da], with ordinary independent iid future cycles. Let R\ensuremath{\to}\ensuremath{\infty}; the omitted integral is at most e\textasciicircum{}(-R) on every path. This proves weak convergence of the comparison occupation to V. The stationary past contains infinitely many complete cycles of both types almost surely, so 0<V<1.
+
+For fixed J, conditional on the history through t\_J, s\ensuremath{\to}\ensuremath{\infty} as y\ensuremath{\to}\ensuremath{\infty}, and t\_J/y\ensuremath{\to}0; bounded convergence gives the same comparison limit unconditionally. Apply the deterministic bound in Step 2 to bounded Lipschitz test functions and then take J\ensuremath{\to}\ensuremath{\infty} to obtain T(y)/y\ensuremath{\Rightarrow}V along integer y\ensuremath{\to}\ensuremath{\infty}. This order of limits avoids assuming that a random rounding shift is independent of the process it shifts.
+
+\subsection*{4. Invert first passage}
+
+For every x>0 such that P(V=1/x)=0,
+\begin{quote}\small\begin{verbatim}
+P(B_n/n>=x) = P(T(ceil(nx))/ceil(nx) <= n/ceil(nx))
+           -> P(V<=1/x) = P(1/V>=x).
+\end{verbatim}\end{quote}
+These are precisely the positive continuity points required for B\_n/n\ensuremath{\Rightarrow}1/V, and the limit is finite. No assertion of almost-sure convergence is made.
+
+\subsection*{Sampling the limit (optional)}
+
+At the start of an on cycle let W be the weighted occupation of its past. Through a full independent on interval E and the off interval L, W updates to (1-U+UW)/2, U=e\textasciicircum{}(-E)\textasciitilde{}Uniform(0,1). Its stationary law is determined by this perpetuity (each map contracts at least by 1/2). At a stationary level, with probability 1/(1+L) one is on: the backward age in the on interval is Exp(1), independent of the cycles preceding that on interval. Thus V=1-(1-W)U with a fresh U. Otherwise one is off, its age A is uniform on [0,L] and the preceding on length is independently Exp(1); then V=e\textasciicircum{}(-A)(1-(1-W)U). This follows directly from the cycle-age identity.
+
+\subsection*{Literature check (November 30, 2026)}
+
+The latest author correction retains Remark 1.2. Proposition 1.1 gives tightness and convergence of integer moments but expressly does not prove weak convergence; the failure of the cited Carleman sufficient condition cannot justify a conclusion either way. Proposition 2.3 gives the embedded waiting-time law and a CLT for the number of doublings, not the occupation law at fixed size or the first-passage comparison. The authors' continuous-time embedding in \S{}4.3 uses node clocks and discusses heights/doubling counts; it does not identify this limit at discrete step n. Searches on the exact title, arXiv ID, authors, weak convergence, root doubling and renewal methods returned the source work but no matching later resolution. Standard renewal theory (equivalently \href{https://doi.org/10.1215/S0012-7094-48-01517-8}{Blackwell's renewal theorem}) is used after the explicit inverse-level, rounding, and inversion arguments. No formal verification, exhaustive priority claim or external review. The replay is diagnostic only; the argument above is the proof.
+
+
+\section*{Verification and disclosure}
+The Lean file supplies supporting checks for the monotone inverse first-passage event equivalence.
+Finite replays illustrate particular instances. The arguments above establish the general statements.
+The manuscript and its evidence have undergone internal AI-assisted review.
+\bibliographystyle{amsplain}
+\nocite{*}
+\bibliography{references}
+\end{document}
